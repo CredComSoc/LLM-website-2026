@@ -1,0 +1,302 @@
+# Sveltia CMS config for localloop-merseyside.co.uk
+# Trial setup: all edits commit to the `cms-trial` branch, NOT main,
+# so nothing goes live until that branch is merged.
+# Sign-in uses Netlify's built-in GitHub OAuth (Netlify > Site > Access & security > OAuth).
+
+backend:
+  name: github
+  repo: mcsadmin/LLM-website-2026
+  branch: cms-trial
+  commit_messages:
+    update: "CMS: update {{slug}}"
+
+site_url: https://localloop-merseyside.co.uk
+display_url: https://localloop-merseyside.co.uk
+media_folder: static/images
+public_folder: /images
+
+collections:
+  # ---------------------------------------------------------------
+  # Everything on the site's pages lives in data/content.yml
+  # ---------------------------------------------------------------
+  - name: site
+    label: Site content
+    icon: web
+    editor: { preview: false }
+    files:
+      - name: content
+        label: All page sections
+        file: data/content.yml
+        fields:
+
+          - name: header
+            label: "Header & navigation"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: logo, label: Logo, widget: image }
+              - { name: platformURL, label: Member app link, widget: string }
+              - { name: ctaText, label: Button text, widget: string }
+              - name: nav
+                label: Menu links
+                widget: list
+                fields: &link
+                  - { name: label, label: Label, widget: string }
+                  - { name: href, label: Link, widget: string, hint: "e.g. /#problem or /contact/" }
+
+          - name: hero
+            label: "Home – Hero (top of page)"
+            widget: object
+            collapsed: true
+            fields:
+              - name: badge
+                label: Badge above heading
+                widget: object
+                fields:
+                  - { name: text, label: Text, widget: string }
+                  - { name: linkText, label: Link text, widget: string }
+                  - { name: linkURL, label: Link, widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: headingHighlight, label: Heading (highlighted part), widget: string }
+              - { name: subheading, label: Subheading, widget: text }
+              - { name: benefits, label: Benefit ticks, widget: list, field: { name: benefit, label: Benefit, widget: string } }
+              - name: primaryCTA
+                label: Main button
+                widget: object
+                fields:
+                  - { name: text, label: Text, widget: string }
+                  - { name: url, label: Link, widget: string }
+              - name: secondaryCTA
+                label: Second button
+                widget: object
+                fields:
+                  - { name: text, label: Text, widget: string }
+                  - { name: url, label: Link, widget: string }
+              - name: videoCTA
+                label: Video button
+                widget: object
+                fields:
+                  - { name: text, label: Text, widget: string }
+                  - { name: videoSrc, label: Vimeo player URL, widget: string }
+              - name: visual
+                label: Stats graphic
+                widget: object
+                fields:
+                  - { name: centerValue, label: Centre value, widget: string }
+                  - { name: centerLabel, label: Centre label, widget: string }
+                  - { name: stat1Value, label: Stat 1 value, widget: string }
+                  - { name: stat1Label, label: Stat 1 label, widget: string }
+                  - { name: stat2Value, label: Stat 2 value, widget: string }
+                  - { name: stat2Label, label: Stat 2 label, widget: string }
+
+          - name: problem_solution
+            label: "Home – Problem & Solution"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: problemHeading, label: Problem heading, widget: string }
+              - { name: problemSubheading, label: Problem subheading, widget: text }
+              - name: problems
+                label: Problem cards
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: icon, label: Icon, widget: select, options: &icons [clock, trending-down, trending-up, alert-circle, handshake, shield, user-plus, plug, cog, whatsapp, linkedin, mail] }
+                  - { name: title, label: Title, widget: string }
+                  - { name: description, label: Description, widget: text }
+              - { name: solutionHeading, label: Solution heading (start), widget: string }
+              - { name: solutionHeadingHighlight, label: Solution heading (highlighted), widget: string }
+              - { name: solutionHeadingEnd, label: Solution heading (end), widget: string }
+              - { name: solutionSubheading, label: Solution subheading, widget: text }
+              - { name: solutionStrapline, label: Solution strapline, widget: string }
+              - name: solutions
+                label: How-it-works steps
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: icon, label: Icon, widget: select, options: *icons }
+                  - { name: title, label: Title, widget: string }
+                  - { name: subtitle, label: Time taken, widget: string, required: false }
+                  - { name: description, label: Description, widget: text }
+
+          - name: founding_members
+            label: "Home – Founding Members & Partners"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: subheading, label: Subheading, widget: text }
+              - { name: ctaText, label: Button text, widget: string }
+              - { name: ctaURL, label: Button link, widget: string }
+              - name: members
+                label: Members
+                label_singular: Member
+                widget: list
+                summary: "{{fields.name}} ({{fields.type}})"
+                fields:
+                  - { name: name, label: Business name, widget: string }
+                  - { name: industry, label: Industry, widget: string }
+                  - name: type
+                    label: Type
+                    widget: select
+                    options:
+                      - { label: "Founding Member", value: founder }
+                      - { label: "Partner", value: partner }
+                      - { label: "Both", value: both }
+                  - { name: logo, label: Logo, widget: image, required: false, media_folder: /static/images/members, public_folder: /images/members }
+                  - { name: url, label: Website, widget: string, required: false }
+
+          - name: lead_magnet
+            label: "Home – Free Guide"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: subheadingItalic, label: Italic subheading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: formEmbed, label: "Signup form URL (technical)", widget: string }
+              - { name: privacyText, label: Privacy note, widget: string }
+
+          - name: join
+            label: "Join page"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: platformURL, label: Member app link, widget: string }
+              - { name: newsletterAction, label: "Newsletter form endpoint (technical)", widget: string }
+              - { name: welcome, label: "Step: Welcome", widget: object, fields: [ { name: text, label: Text, widget: text }, { name: ctaText, label: Button, widget: string } ] }
+              - { name: inArea, label: "Q: In area", widget: object, fields: [ { name: question, label: Question, widget: string } ] }
+              - { name: buying, label: "Q: Buying", widget: object, fields: [ { name: question, label: Question, widget: string }, { name: subtext, label: Subtext, widget: string } ] }
+              - { name: selling, label: "Q: Selling", widget: object, fields: [ { name: question, label: Question, widget: string }, { name: subtext, label: Subtext, widget: string } ] }
+              - { name: stage2, label: "Result: Not yet a fit", widget: object, fields: [ { name: text, label: Text, widget: text } ] }
+              - { name: wonderful, label: "Result: Good fit", widget: object, fields: [ { name: text, label: Text, widget: text }, { name: ctaText, label: Button, widget: string } ] }
+              - { name: outOfArea, label: "Result: Out of area", widget: object, fields: [ { name: text, label: Text, widget: text } ] }
+              - { name: additionalQs, label: "Result: Unlikely to benefit", widget: object, fields: [ { name: text, label: Text, widget: text } ] }
+              - name: newsletter
+                label: Newsletter box
+                widget: object
+                fields:
+                  - { name: placeholder, label: Placeholder, widget: string }
+                  - { name: ctaText, label: Button, widget: string }
+                  - { name: successMessage, label: Success message, widget: string }
+
+          - name: contact
+            label: "Contact page"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: formAction, label: "Form endpoint (technical)", widget: string }
+              - name: fields
+                label: "Form fields (technical)"
+                widget: list
+                collapsed: true
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: name, label: Field ID, widget: string }
+                  - { name: label, label: Label, widget: string }
+                  - { name: type, label: Type, widget: select, options: [text, email, tel, textarea] }
+                  - { name: placeholder, label: Placeholder, widget: string }
+                  - { name: required, label: Required, widget: boolean }
+              - { name: ctaText, label: Button text, widget: string }
+              - { name: successMessage, label: Success message, widget: string }
+
+          - name: enquire
+            label: "Founding Membership enquiry page"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - name: whatWeAsk
+                label: What we ask
+                widget: object
+                fields:
+                  - { name: heading, label: Heading, widget: string }
+                  - { name: items, label: Items, widget: list, field: { name: item, label: Item, widget: text } }
+              - name: whatYouGet
+                label: What you get
+                widget: object
+                fields:
+                  - { name: heading, label: Heading, widget: string }
+                  - { name: items, label: Items, widget: list, field: { name: item, label: Item, widget: text } }
+              - { name: formEmbed, label: "Enquiry form URL (technical)", widget: string }
+
+          - name: footer
+            label: "Footer"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: logo, label: Logo, widget: image }
+              - { name: description, label: Description, widget: text }
+              - name: socialLinks
+                label: Social links
+                widget: list
+                fields:
+                  - { name: href, label: Link, widget: string }
+                  - { name: icon, label: Icon, widget: select, options: *icons }
+                  - { name: label, label: Label, widget: string }
+              - { name: navLinks, label: Footer links, widget: list, fields: *link }
+              - name: contact
+                label: Contact details
+                widget: object
+                fields:
+                  - { name: location, label: Address, widget: string }
+                  - { name: email, label: Email, widget: string }
+              - { name: copyright, label: Copyright, widget: string }
+              - { name: tagline, label: Tagline, widget: string }
+
+  # ---------------------------------------------------------------
+  # Page titles / SEO descriptions, and the thank-you / error pages
+  # ---------------------------------------------------------------
+  - name: pages
+    label: Page settings
+    icon: description
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Home – title & description
+        file: content/_index.md
+        fields:
+          - { name: title, label: Browser title, widget: string }
+          - { name: description, label: Search description, widget: text }
+      - name: contact
+        label: Contact – title & description
+        file: content/contact/index.md
+        fields:
+          - { name: title, label: Browser title, widget: string }
+          - { name: description, label: Search description, widget: text }
+          - { name: layout, widget: hidden, default: contact }
+      - name: join
+        label: Join – title & description
+        file: content/join/index.md
+        fields:
+          - { name: title, label: Browser title, widget: string }
+          - { name: description, label: Search description, widget: text }
+          - { name: layout, widget: hidden, default: join }
+      - name: enquire
+        label: Enquire – title & description
+        file: content/enquire/index.md
+        fields:
+          - { name: title, label: Browser title, widget: string }
+          - { name: description, label: Search description, widget: text }
+          - { name: layout, widget: hidden, default: enquire }
+      - name: thanks
+        label: Message sent page
+        file: content/thanks/index.md
+        fields: &message
+          - { name: title, label: Browser title, widget: string }
+          - { name: description, label: Search description, widget: string }
+          - { name: layout, widget: hidden, default: message }
+          - { name: heading, label: Heading, widget: string }
+          - { name: text, label: Text, widget: text }
+          - name: sitemap
+            label: Sitemap
+            widget: object
+            fields: [ { name: disable, label: Hide from sitemap, widget: hidden, default: true } ]
+      - name: error
+        label: Message failed page
+        file: content/error/index.md
+        fields: *message
