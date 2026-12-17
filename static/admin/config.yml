@@ -5,7 +5,7 @@
 
 backend:
   name: github
-  repo: mcsadmin/LLM-website-2026
+  repo: credcomsoc/LLM-website-2026
   branch: cms-trial
   commit_messages:
     update: "CMS: update {{slug}}"
